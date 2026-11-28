@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JNJ Management — Bilingual Bookkeeping &amp; Business Support</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF2E6',
+            creamDark: '#F2E5D2',
+            rosePrimary: '#C84B5C',
+            roseHover: '#B03B4B',
+            softPink: '#EE828B',
+            navy: '#0E2444',
+            navyLight: '#1B365D',
+            gold: '#B98A3A',
+            goldLight: '#F5DF9E',
+            goldDark: '#7E5414'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -5px rgba(14, 36, 68, 0.08)',
+            gold: '0 4px 20px -2px rgba(185, 138, 58, 0.25)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #E8DFD1;
+      color: #0E2444;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #7E5414 0%, #B98A3A 35%, #F5DF9E 55%, #B98A3A 80%, #7E5414 100%);
+    }
+
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #B98A3A 25%, #F5DF9E 50%, #B98A3A 75%, transparent 100%);
+    }
+
+    .gold-border-card {
+      border: 1.5px solid rgba(185, 138, 58, 0.55);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF2E6 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-softPink/30 selection:text-navy">
+
+  <!-- =====================================================================
+       MAIN SITE CONTAINER
+       ===================================================================== -->
+  <div id="site-wrapper" class="w-full max-w-4xl mx-auto bg-cream shadow-2xl min-h-screen relative overflow-x-hidden">
+
+    <!-- Decorative Top-Left Business Card Curve SVG Motif -->
+    <div class="pointer-events-none absolute top-0 left-0 w-64 sm:w-96 h-44 overflow-hidden z-0 opacity-90">
+      <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <linearGradient id="pinkWave" x1="0" y1="0" x2="300" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#C84B5C"/>
+            <stop offset="55%" stop-color="#EE828B"/>
+            <stop offset="100%" stop-color="#F7B3B9"/>
+          </linearGradient>
+          <linearGradient id="goldRibbon" x1="0" y1="120" x2="350" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7E5414"/>
+            <stop offset="50%" stop-color="#F5DF9E"/>
+            <stop offset="100%" stop-color="#B98A3A"/>
+          </linearGradient>
+        </defs>
+        <path d="M-20 0 H240 C160 55 95 110 -20 140 Z" fill="url(#pinkWave)" opacity="0.22"/>
+        <path d="M-20 115 Q125 85 265 0" stroke="url(#goldRibbon)" stroke-width="2.5" fill="none" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- Top Bar with Corner Logo & English / Español Toggle Button -->
+    <div class="relative z-20 px-5 sm:px-10 pt-5 flex items-center justify-between gap-4">
+      <a href="#sec-hero" class="inline-flex items-center gap-3 group focus:outline-none" aria-label="JNJ Management Home">
+        <div class="flex flex-col text-left leading-tight">
+          <span class="font-serif font-bold text-xl text-navy group-hover:text-rosePrimary transition">
+            JNJ Management
+          </span>
+          <span class="text-[10px] font-sans font-semibold uppercase tracking-[0.2em] text-goldDark">
+            Bookkeeping &amp; Advisory
+          </span>
+        </div>
+      </a>
+
+      <button
+        id="lang-toggle"
+        type="button"
+        onclick="toggleLanguage()"
+        aria-label="Cambiar idioma entre Español e Inglés / Switch language between English and Spanish"
+        class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-rosePrimary hover:bg-roseHover text-white border-2 border-goldLight text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer"
+      >
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/20 text-[10px] font-extrabold tracking-tight">
+          ES
+        </span>
+        <span id="lang-label" class="tracking-wide">¿Hablas Español? • Español</span>
+        <span class="text-goldLight/90 font-normal hidden sm:inline">| EN</span>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section id="sec-hero" class="relative z-10 px-5 sm:px-10 pt-4 pb-12 sm:pt-6 sm:pb-16 text-center scroll-mt-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 border border-gold/40 text-navy text-xs font-medium mb-5 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-rosePrimary"></span>
+        <span data-i18n="hero_badge">Exclusively QuickBooks Online • English &amp; Español</span>
+      </div>
+
+      <h1 id="hero-headline" class="font-serif font-bold text-4xl sm:text-5xl md:text-[52px] text-rosePrimary leading-[1.1] max-w-2xl mx-auto mb-4" data-i18n="hero_headline">
+        Stop Guessing Your Numbers. Focus on Running Your Business.
+      </h1>
+
+      <p id="hero-subheadline" class="text-navy/85 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-7" data-i18n="hero_subheadline">
+        Dedicated QuickBooks Online bookkeeping and hands-on kitchen cost support from a bilingual team you can actually call or text.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          id="hero-btn-primary"
+          href="#sec-contact"
+          data-i18n="hero_btn_primary"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-rosePrimary hover:bg-roseHover text-white font-semibold text-base shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5"
+        >
+          Text or Call Us Now
+        </a>
+
+        <a
+          id="hero-btn-secondary"
+          href="https://wa.me/16625872101"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-creamDark/60 text-navy border border-gold/60 font-semibold text-sm sm:text-base shadow-sm transition"
+        >
+          <svg class="w-5 h-5 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span id="hero-btn-secondary-text" data-i18n="hero_btn_secondary">Message Us on WhatsApp</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Gold Divider with Center Dot -->
+    <div class="px-8 my-2 flex items-center justify-center gap-3">
+      <div class="gold-divider flex-1"></div>
+      <div class="w-2.5 h-2.5 rounded-full gold-gradient-bg shadow-sm"></div>
+      <div class="gold-divider flex-1"></div>
+    </div>
+
+    <!-- =====================================================================
+         WHO WE HELP SECTION
+         ===================================================================== -->
+    <section id="sec-who" class="px-5 sm:px-10 py-12 text-center scroll-mt-16">
+      <p data-i18n="who_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-goldDark mb-2">
+        Who We Help
+      </p>
+      <h2 data-i18n="who_title" class="font-serif font-bold text-3xl sm:text-4xl text-rosePrimary mb-4">
+        Built for Restaurants &amp; Busy Small Businesses
+      </h2>
+      <p data-i18n="who_desc" class="text-navy/85 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-5">
+        Running a restaurant or growing small business leaves zero time for messy spreadsheets. We work exclusively with QuickBooks Online to keep your books accurate, connected, and easy to understand—with full bilingual support in English and Spanish so nothing gets lost in translation.
+      </p>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold/60 text-navy text-xs font-semibold shadow-sm mb-8">
+        <span class="w-2 h-2 rounded-full bg-rosePrimary"></span>
+        <span data-i18n="who_qbo_badge">QuickBooks Online Exclusive • Certified ProAdvisors</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        <div class="gold-border-card rounded-2xl p-5 shadow-card">
+          <div class="w-10 h-10 rounded-full bg-rosePrimary/10 text-rosePrimary flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="who_card1_title" class="font-serif font-bold text-xl text-navy mb-1">Restaurants &amp; Kitchens</h3>
+          <p data-i18n="who_card1_desc" class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+            POS deposits, food &amp; labor cost control, supplier bills, inventory systems, and clear profit margins.
+          </p>
+        </div>
+
+        <div class="gold-border-card rounded-2xl p-5 shadow-card">
+          <div class="w-10 h-10 rounded-full bg-rosePrimary/10 text-rosePrimary flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <h3 data-i18n="who_card2_title" class="font-serif font-bold text-xl text-navy mb-1">QuickBooks Online Only</h3>
+          <p data-i18n="who_card2_desc" class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+            We specialize exclusively in QuickBooks Online for contractors, shops, and service businesses—keeping cloud books clean year-round.
+          </p>
+        </div>
+
+        <div class="gold-border-card rounded-2xl p-5 shadow-card">
+          <div class="w-10 h-10 rounded-full bg-rosePrimary/10 text-rosePrimary flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="who_card3_title" class="font-serif font-bold text-xl text-navy mb-1">100% Bilingual Support</h3>
+          <p data-i18n="who_card3_desc" class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+            We explain every report in plain English or Spanish—no confusing accounting jargon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SERVICES & PACKAGES SECTION (3 Cards)
+         ===================================================================== -->
+    <section id="sec-services" class="px-5 sm:px-10 py-12 bg-creamDark/45 border-y border-gold/25 scroll-mt-16">
+      <div class="text-center mb-8">
+        <p data-i18n="srv_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-goldDark mb-2">
+          Services &amp; Packages
+        </p>
+        <h2 data-i18n="srv_title" class="font-serif font-bold text-3xl sm:text-4xl text-rosePrimary mb-3">
+          Simple, Transparent Bookkeeping &amp; Consulting
+        </h2>
+        <p data-i18n="srv_sub" class="text-navy/80 text-sm sm:text-base max-w-xl mx-auto">
+          Whether you need to catch up on past months, steady monthly bookkeeping, or hands-on kitchen cost guidance, we meet you where your business is today.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto mb-8">
+        <!-- Package 1: Historical Book Clean-Up -->
+        <div class="gold-border-card rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between relative">
+          <div>
+            <span data-i18n="srv1_tag" class="inline-block px-3 py-1 rounded-full bg-softPink/20 text-rosePrimary text-xs font-bold mb-3">
+              One-Time Project
+            </span>
+            <h3 data-i18n="srv1_title" class="font-serif font-bold text-2xl text-navy mb-1.5">
+              Historical Book Clean-Up
+            </h3>
+            <p data-i18n="srv1_desc" class="text-xs sm:text-sm text-navy/85 leading-relaxed mb-4">
+              Behind on months—or years—of bookkeeping? We reconcile your bank and card accounts, categorize expenses, and get your books caught up.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-navy/90 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv1_b1">Bank &amp; credit card reconciliation</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv1_b2">QuickBooks Online cleanup</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv1_b3">Tax-preparer ready records</span>
+              </li>
+            </ul>
+          </div>
+          <a
+            href="#sec-contact"
+            data-i18n="srv1_btn"
+            class="w-full text-center py-2.5 rounded-full border-2 border-rosePrimary text-rosePrimary hover:bg-rosePrimary hover:text-white font-semibold text-xs sm:text-sm transition"
+          >
+            Request Clean-Up Review
+          </a>
+        </div>
+
+        <!-- Package 2: Monthly Bookkeeping -->
+        <div class="gold-border-card rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between relative ring-2 ring-gold/40">
+          <div class="absolute -top-3 right-4 px-3 py-0.5 rounded-full gold-gradient-bg text-white text-[10px] font-bold uppercase tracking-wider shadow-sm" data-i18n="srv2_popular">
+            Most Popular
+          </div>
+          <div>
+            <span data-i18n="srv2_tag" class="inline-block px-3 py-1 rounded-full bg-rosePrimary/15 text-rosePrimary text-xs font-bold mb-3">
+              Ongoing Monthly Care
+            </span>
+            <h3 data-i18n="srv2_title" class="font-serif font-bold text-2xl text-navy mb-1.5">
+              Monthly Bookkeeping
+            </h3>
+            <p data-i18n="srv2_desc" class="text-xs sm:text-sm text-navy/85 leading-relaxed mb-4">
+              Consistent monthly reconciliation, expense tracking, and a clear, plain-language monthly financial report so you always know your numbers.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-navy/90 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv2_b1">Monthly reconciliation &amp; tracking</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv2_b2">Clear Monthly Profit &amp; Cash Report</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv2_b3">Bilingual email &amp; WhatsApp support</span>
+              </li>
+            </ul>
+          </div>
+          <a
+            href="#sec-contact"
+            data-i18n="srv2_btn"
+            class="w-full text-center py-2.5 rounded-full bg-rosePrimary hover:bg-roseHover text-white font-semibold text-xs sm:text-sm shadow-sm transition"
+          >
+            Get Your Monthly Quote
+          </a>
+        </div>
+
+        <!-- Package 3: Kitchen Cost & Inventory Consulting -->
+        <div class="gold-border-card rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between relative">
+          <div>
+            <span data-i18n="srv3_tag" class="inline-block px-3 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold mb-3">
+              Restaurant Specialty
+            </span>
+            <h3 data-i18n="srv3_title" class="font-serif font-bold text-2xl text-navy mb-1.5">
+              Kitchen Cost &amp; Inventory Consulting
+            </h3>
+            <p data-i18n="srv3_desc" class="text-xs sm:text-sm text-navy/85 leading-relaxed mb-4">
+              Led by Alejandro, we connect what happens in your kitchen to your bottom line by tightening food cost, labor, and ordering systems.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-navy/90 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv3_b1">Food &amp; labor cost percentage review</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv3_b2">Inventory &amp; vendor ordering systems</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rosePrimary font-bold">✓</span>
+                <span data-i18n="srv3_b3">Commercial kitchen efficiency tips</span>
+              </li>
+            </ul>
+          </div>
+          <a
+            href="#sec-contact"
+            data-i18n="srv3_btn"
+            class="w-full text-center py-2.5 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-cream font-semibold text-xs sm:text-sm transition"
+          >
+            Ask About Kitchen Consulting
+          </a>
+        </div>
+      </div>
+
+      <!-- Sample Monthly Report Interactive Trigger Box -->
+      <div class="max-w-2xl mx-auto bg-white/90 border border-gold/60 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div class="text-center sm:text-left">
+          <h4 data-i18n="sample_box_title" class="font-serif font-bold text-xl text-navy">
+            Curious what you get each month?
+          </h4>
+          <p data-i18n="sample_box_sub" class="text-xs sm:text-sm text-navy/75 mt-0.5">
+            Preview an anonymized sample of our clean, owner-friendly monthly report.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openReportModal()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-navy hover:bg-navyLight text-cream text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer whitespace-nowrap"
+        >
+          <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span data-i18n="sample_btn">View Sample Monthly Report</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HOW IT WORKS SECTION
+         ===================================================================== -->
+    <section id="sec-how" class="px-5 sm:px-10 py-12 text-center scroll-mt-16">
+      <p data-i18n="how_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-goldDark mb-2">
+        How It Works
+      </p>
+      <h2 data-i18n="how_title" class="font-serif font-bold text-3xl sm:text-4xl text-rosePrimary mb-9">
+        Three Simple Steps to Peace of Mind
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 rounded-full gold-gradient-bg text-white font-serif font-bold text-2xl flex items-center justify-center shadow-gold mb-4">
+            1
+          </div>
+          <h3 data-i18n="step1_title" class="font-serif font-bold text-xl text-navy mb-2">
+            Reach Out &amp; Share Your Goals
+          </h3>
+          <p data-i18n="step1_desc" class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+            Call, text, or message us on WhatsApp about your business and where your books stand—zero accounting jargon.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 rounded-full gold-gradient-bg text-white font-serif font-bold text-2xl flex items-center justify-center shadow-gold mb-4">
+            2
+          </div>
+          <h3 data-i18n="step2_title" class="font-serif font-bold text-xl text-navy mb-2">
+            We Clean Up &amp; Set Up QuickBooks Online
+          </h3>
+          <p data-i18n="step2_desc" class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+            We securely connect your accounts in QuickBooks Online, clean up past records if needed, and organize your system.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 rounded-full gold-gradient-bg text-white font-serif font-bold text-2xl flex items-center justify-center shadow-gold mb-4">
+            3
+          </div>
+          <h3 data-i18n="step3_title" class="font-serif font-bold text-xl text-navy mb-2">
+            Receive Your Clear Monthly Report
+          </h3>
+          <p data-i18n="step3_desc" class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+            Every month, you receive a plain-language summary of your sales, expenses, and net profit in English or Spanish.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Rose-Pink Divider -->
+    <div class="px-8 my-2 flex items-center justify-center gap-3">
+      <div class="h-[2px] flex-1 bg-gradient-to-r from-transparent via-softPink to-rosePrimary/70 rounded-full"></div>
+      <div class="w-2.5 h-2.5 rounded-full bg-rosePrimary shadow-sm"></div>
+      <div class="h-[2px] flex-1 bg-gradient-to-l from-transparent via-softPink to-rosePrimary/70 rounded-full"></div>
+    </div>
+
+    <!-- =====================================================================
+         ABOUT US ("Two people, one business") — JASMIN & ALEJANDRO BIOS
+         ===================================================================== -->
+    <section id="sec-about" class="px-5 sm:px-10 py-12 scroll-mt-16">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <p data-i18n="about_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-goldDark mb-2">
+            About Us
+          </p>
+          <h2 data-i18n="about_title" class="font-serif font-bold text-3xl sm:text-4xl text-rosePrimary mb-3">
+            Two People, One Business
+          </h2>
+          <p data-i18n="about_story" class="text-sm sm:text-base text-navy/85 leading-relaxed max-w-2xl mx-auto">
+            At JNJ Management, you never get passed around a call center. As a dedicated husband-and-wife team, we combine formal accounting training with real-world foodservice operations—treating your business finances with the same care we give our own.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Bio Card 1: Jasmin Garza -->
+          <div class="gold-border-card rounded-3xl p-6 sm:p-8 shadow-card">
+            <div class="text-center sm:text-left">
+              <div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 mb-2.5">
+                  <h3 class="font-serif font-bold text-2xl sm:text-3xl text-rosePrimary">Jasmin Garza</h3>
+                  <span data-i18n="jasmin_role" class="inline-block px-3 py-0.5 rounded-full bg-navy/5 text-navy text-xs font-semibold">
+                    Bookkeeping &amp; Accounting
+                  </span>
+                </div>
+                <div data-i18n="jasmin_bio" class="space-y-2.5 text-sm text-navy/85 leading-relaxed mb-4">
+                  <p>Jasmin is the founder of JNJ Management and a QuickBooks Online ProAdvisor with a degree in Accounting from the University of Mississippi.</p>
+                  <p>She began her career in the nonprofit world, serving as treasurer for a church organization where she was entrusted with the community’s finances. She later worked for a management company helping nonprofit organizations adopt simpler, more modern ways of keeping their records—an experience that inspired her to launch JNJ Management in 2024.</p>
+                  <p>Today, Jasmin loves helping small business owners keep their books clear and accurate so they can focus on doing what they do best.</p>
+                </div>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-medium text-goldDark">
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-gold/40">Accounting • Ole Miss</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-gold/40">QuickBooks Online ProAdvisor</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-gold/40" data-i18n="tag_founded">Founded 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio Card 2: Alejandro Garza -->
+          <div class="gold-border-card rounded-3xl p-6 sm:p-8 shadow-card">
+            <div class="text-center sm:text-left">
+              <div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 mb-2.5">
+                  <h3 class="font-serif font-bold text-2xl sm:text-3xl text-rosePrimary">Alejandro Garza</h3>
+                  <span data-i18n="alejandro_role" class="inline-block px-3 py-0.5 rounded-full bg-navy/5 text-navy text-xs font-semibold">
+                    Bookkeeping &amp; Kitchen Consulting
+                  </span>
+                </div>
+                <div data-i18n="alejandro_bio" class="space-y-2.5 text-sm text-navy/85 leading-relaxed mb-4">
+                  <p>Alejandro is a Certified Dietary Manager at a 5-star-rated nursing home with more than eight years of experience in the foodservice industry. Having managed commercial kitchens and worked hands-on with food and labor costs, inventory, and ordering, he understands how everyday kitchen operations connect directly to the numbers on your books.</p>
+                  <p>At JNJ Management, Alejandro provides bookkeeping for small businesses and specialized kitchen consulting. As a QuickBooks Online ProAdvisor, he keeps your books accurate and your monthly reports clear while helping kitchens tighten their food cost, labor, and inventory systems. He is also pursuing a B.S. in Accounting.</p>
+                </div>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-medium text-goldDark">
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-gold/40">Certified Dietary Manager</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-gold/40">QuickBooks Online ProAdvisor</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-gold/40" data-i18n="tag_foodservice">8+ Yrs Foodservice</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DIRECT CONTACT SECTION (Call/Text, WhatsApp, Email, Formspree Form)
+         ===================================================================== -->
+    <section id="sec-contact" class="px-5 sm:px-10 py-12 bg-navy text-cream relative overflow-hidden scroll-mt-16">
+      <div class="absolute top-0 left-0 right-0 h-1 gold-gradient-bg"></div>
+
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <p data-i18n="contact_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-goldLight mb-2">
+            Get In Touch
+          </p>
+          <h2 data-i18n="contact_title" class="font-serif font-bold text-3xl sm:text-4xl text-white mb-3">
+            Ready to Take Bookkeeping Off Your Plate?
+          </h2>
+          <p data-i18n="contact_sub" class="text-cream/80 text-sm sm:text-base max-w-xl mx-auto">
+            Reach out directly by phone, text, WhatsApp, or email—or send us a quick message below and we will reply in English or Spanish.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Left: Direct Contact Action Cards (Call/Text, WhatsApp, Email) -->
+          <div class="md:col-span-6 space-y-3.5">
+            <a href="tel:6625872101" class="flex items-center gap-4 p-4 rounded-2xl bg-navyLight/90 hover:bg-navyLight border border-gold/40 transition shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-rosePrimary text-white flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-goldLight font-semibold" data-i18n="lbl_phone">Call or Text</p>
+                <p class="text-lg font-bold text-white">662-587-2101</p>
+              </div>
+            </a>
+
+            <a href="https://wa.me/16625872101" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-navyLight/90 hover:bg-navyLight border border-gold/40 transition shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">WhatsApp</p>
+                <p class="text-base font-bold text-white" data-i18n="lbl_wa_cta">WhatsApp Chat</p>
+              </div>
+            </a>
+
+            <div class="p-4 rounded-2xl bg-navyLight/90 border border-gold/40 shadow-sm space-y-2">
+              <a
+                href="mailto:jasmin@jnjmoney.com?subject=JNJ%20Management%20Inquiry"
+                onclick="handleEmailClick()"
+                class="flex items-center gap-4 group"
+              >
+                <div class="w-11 h-11 rounded-full bg-rosePrimary text-white flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div class="overflow-hidden flex-1">
+                  <p class="text-[11px] uppercase tracking-wider text-goldLight font-semibold" data-i18n="lbl_email">Email Us</p>
+                  <p class="text-base font-bold text-white group-hover:text-goldLight transition truncate">jasmin@jnjmoney.com</p>
+                </div>
+              </a>
+              <p id="email-copy-status" class="hidden text-xs text-goldLight pl-14">
+                jasmin@jnjmoney.com — copied!
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Send Us a Message Form (Powered by Formspree -> jasmin@jnjmoney.com) -->
+          <div class="md:col-span-6 p-5 sm:p-6 rounded-2xl bg-navyLight/75 border border-gold/35 shadow-lg">
+            <h3 class="font-serif font-bold text-2xl text-white mb-1" data-i18n="msg_title">Send Us a Message</h3>
+            <p class="text-xs text-cream/75 mb-4" data-i18n="msg_sub">Tell us a little about your business and how we can help.</p>
+
+            <form onsubmit="handleQuickMsg(event)" id="quick-msg-form" class="space-y-3">
+              <!-- Honeypot spam trap -->
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+              <div>
+                <input
+                  type="text"
+                  name="name_and_business"
+                  required
+                  data-i18n-placeholder="ph_name"
+                  placeholder="Your Name & Business Name"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/35 text-cream text-xs sm:text-sm placeholder-cream/50 focus:outline-none focus:border-goldLight"
+                />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  name="phone_or_email"
+                  required
+                  data-i18n-placeholder="ph_contact"
+                  placeholder="Phone Number or Email Address"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/35 text-cream text-xs sm:text-sm placeholder-cream/50 focus:outline-none focus:border-goldLight"
+                />
+              </div>
+              <div>
+                <textarea
+                  rows="3"
+                  name="message"
+                  required
+                  data-i18n-placeholder="ph_message"
+                  placeholder="How can we help with your QuickBooks Online books or kitchen costs?"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/35 text-cream text-xs sm:text-sm placeholder-cream/50 focus:outline-none focus:border-goldLight"
+                ></textarea>
+              </div>
+              <p id="quick-msg-error" class="hidden text-xs text-softPink">
+                Could not send via form. Please call/text 662-587-2101 or email jasmin@jnjmoney.com.
+              </p>
+              <button
+                type="submit"
+                id="quick-msg-submit"
+                data-i18n="msg_btn"
+                class="w-full py-3 rounded-full bg-rosePrimary hover:bg-roseHover text-white text-sm font-semibold shadow-md transition cursor-pointer"
+              >
+                Send Message
+              </button>
+            </form>
+
+            <div id="quick-msg-sent" class="hidden text-center py-6">
+              <div class="w-10 h-10 rounded-full bg-gold/20 text-goldLight flex items-center justify-center mx-auto mb-2 font-bold">✓</div>
+              <p class="text-sm text-goldLight font-semibold" data-i18n="msg_sent">
+                Message sent! Jasmin or Alejandro will reply shortly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER (Google Business Profile, Scope Disclaimer & Privacy Note)
+         ===================================================================== -->
+    <footer id="sec-footer" class="px-5 sm:px-10 py-10 bg-cream border-t border-gold/40 text-center scroll-mt-16">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+        <div class="font-serif font-bold text-2xl text-rosePrimary">
+          JNJ <span class="text-navy text-base tracking-[0.2em] font-sans font-semibold uppercase">Management</span>
+        </div>
+
+        <a
+          href="https://www.google.com/business/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold/50 hover:border-rosePrimary text-navy text-xs font-semibold shadow-sm transition"
+        >
+          <span class="text-amber-500 text-sm">★★★★★</span>
+          <span data-i18n="gbp_badge">Find us on Google Business Profile</span>
+        </a>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-3 text-[11px] sm:text-xs text-navy/75 leading-relaxed">
+        <p data-i18n="footer_scope">
+          <strong>Scope of Services:</strong> JNJ Management provides bookkeeping and kitchen operations consulting. We are not a CPA firm and do not provide certified audits, legal advice, or tax filing representation; we prepare, clean, and organize financial records ready for your tax preparer.
+        </p>
+        <p data-i18n="footer_privacy">
+          <strong>Privacy Note:</strong> Your information is strictly confidential and used solely to respond to your inquiry or deliver requested resources. We never sell or share your personal or financial data.
+        </p>
+      </div>
+
+      <p class="text-[11px] text-navy/50 mt-6">
+        © 2026 JNJ Management LLC • www.jnjmoney.com
+      </p>
+    </footer>
+
+  </div> <!-- End #site-wrapper -->
+
+  <!-- =====================================================================
+       MODAL: ANONYMIZED SAMPLE MONTHLY REPORT PREVIEW
+       ===================================================================== -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/75 backdrop-blur-sm p-4">
+    <div class="bg-cream border-2 border-gold rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeReportModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-navy/10 hover:bg-rosePrimary hover:text-white text-navy flex items-center justify-center font-bold transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="mb-4">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-rosePrimary/15 text-rosePrimary text-xs font-bold mb-1" data-i18n="modal_tag">
+          Anonymized Client Sample
+        </span>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-navy" data-i18n="modal_title">
+          Monthly Owner's Financial Summary
+        </h3>
+        <p class="text-xs text-navy/70" data-i18n="modal_sub">
+          Sample Restaurant Client • October Monthly Close
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="bg-white rounded-xl p-3 border border-gold/40 text-center">
+          <p class="text-[10px] uppercase tracking-wider text-navy/60 font-semibold" data-i18n="m_sales">Total Sales</p>
+          <p class="font-serif font-bold text-xl sm:text-2xl text-navy">$48,250</p>
+          <span class="text-[10px] text-green-700 font-semibold">+6.4% vs Sep</span>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gold/40 text-center">
+          <p class="text-[10px] uppercase tracking-wider text-navy/60 font-semibold" data-i18n="m_exp">Total Expenses</p>
+          <p class="font-serif font-bold text-xl sm:text-2xl text-rosePrimary">$37,910</p>
+          <span class="text-[10px] text-navy/60 font-medium">78.5% of sales</span>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gold/40 text-center">
+          <p class="text-[10px] uppercase tracking-wider text-navy/60 font-semibold" data-i18n="m_profit">Net Profit</p>
+          <p class="font-serif font-bold text-xl sm:text-2xl text-green-700">$10,340</p>
+          <span class="text-[10px] text-green-700 font-semibold">21.4% margin</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gold/40 overflow-hidden mb-5">
+        <div class="bg-navy text-cream px-4 py-2 text-xs font-semibold flex justify-between">
+          <span data-i18n="m_cat">Category &amp; Prime Cost Breakdown</span>
+          <span data-i18n="m_amt">Amount (% Sales)</span>
+        </div>
+        <div class="divide-y divide-gold/20 text-xs sm:text-sm">
+          <div class="px-4 py-2.5 flex justify-between">
+            <span class="text-navy/85" data-i18n="m_c1">Food &amp; Beverage Suppliers (COGS)</span>
+            <span class="font-semibold text-navy">$14,950 (31.0%)</span>
+          </div>
+          <div class="px-4 py-2.5 flex justify-between">
+            <span class="text-navy/85" data-i18n="m_c2">Payroll &amp; Kitchen Staff</span>
+            <span class="font-semibold text-navy">$13,400 (27.8%)</span>
+          </div>
+          <div class="px-4 py-2 flex justify-between bg-cream/60 text-xs font-bold text-goldDark">
+            <span data-i18n="m_prime">Total Prime Cost (Food + Labor)</span>
+            <span>$28,350 (58.8%)</span>
+          </div>
+          <div class="px-4 py-2.5 flex justify-between">
+            <span class="text-navy/85" data-i18n="m_c3">Rent, Utilities &amp; Insurance</span>
+            <span class="font-semibold text-navy">$5,860 (12.1%)</span>
+          </div>
+          <div class="px-4 py-2.5 flex justify-between">
+            <span class="text-navy/85" data-i18n="m_c4">POS Fees, Marketing &amp; Supplies</span>
+            <span class="font-semibold text-navy">$3,700 (7.6%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-softPink/15 border border-rosePrimary/30 rounded-xl p-3.5 mb-5">
+        <p class="text-xs font-bold text-rosePrimary mb-1" data-i18n="m_note_title">
+          Jasmin &amp; Alejandro's Monthly Note:
+        </p>
+        <p class="text-xs text-navy/85 leading-relaxed" data-i18n="m_note_body">
+          "All bank and POS deposits in QuickBooks Online are 100% reconciled. Prime cost stayed healthy at 58.8% (31% food, 27.8% labor), and net profit increased by $1,120 compared to last month."
+        </p>
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeReportModal()" class="px-4 py-2 rounded-full border border-gold/60 text-navy text-xs font-semibold cursor-pointer" data-i18n="m_close">
+          Close Preview
+        </button>
+        <a href="#sec-contact" onclick="closeReportModal()" class="px-5 py-2 rounded-full bg-rosePrimary text-white text-xs font-semibold shadow-sm" data-i18n="m_cta">
+          Get Reports Like This
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: BILINGUAL DICTIONARY, MODAL & FORMSPREE SUBMIT
+       ===================================================================== -->
+  <script>
+    // Replace with your Formspree endpoint URL (e.g., 'https://formspree.io/f/xxxxxxxx')
+    const FORMSPREE_ENDPOINT = 'YOUR_FORMSPREE_ENDPOINT_HERE';
+    const CONTACT_EMAIL = 'jasmin@jnjmoney.com';
+
+    let currentLang = 'en';
+
+    const translations = {
+      en: {
+        hero_badge: "Exclusively QuickBooks Online • English & Español",
+        hero_headline: "Stop Guessing Your Numbers. Focus on Running Your Business.",
+        hero_subheadline: "Dedicated QuickBooks Online bookkeeping and hands-on kitchen cost support from a bilingual team you can actually call or text.",
+        hero_btn_primary: "Text or Call Us Now",
+        hero_btn_secondary: "Message Us on WhatsApp",
+        who_eyebrow: "Who We Help",
+        who_title: "Built for Restaurants & Busy Small Businesses",
+        who_desc: "Running a restaurant or growing small business leaves zero time for messy spreadsheets. We work exclusively with QuickBooks Online to keep your books accurate, connected, and easy to understand—with full bilingual support in English and Spanish so nothing gets lost in translation.",
+        who_qbo_badge: "QuickBooks Online Exclusive • Certified ProAdvisors",
+        who_card1_title: "Restaurants & Kitchens",
+        who_card1_desc: "POS deposits, food & labor cost control, supplier bills, inventory systems, and clear profit margins.",
+        who_card2_title: "QuickBooks Online Only",
+        who_card2_desc: "We specialize exclusively in QuickBooks Online for contractors, shops, and service businesses—keeping cloud books clean year-round.",
+        who_card3_title: "100% Bilingual Support",
+        who_card3_desc: "We explain every report in plain English or Spanish—no confusing accounting jargon.",
+        srv_eyebrow: "Services & Packages",
+        srv_title: "Simple, Transparent Bookkeeping & Consulting",
+        srv_sub: "Whether you need to catch up on past months, steady monthly bookkeeping, or hands-on kitchen cost guidance, we meet you where your business is today.",
+        srv1_tag: "One-Time Project",
+        srv1_title: "Historical Book Clean-Up",
+        srv1_desc: "Behind on months—or years—of bookkeeping? We reconcile your bank and card accounts, categorize expenses, and get your books caught up.",
+        srv1_b1: "Bank & credit card reconciliation",
+        srv1_b2: "QuickBooks Online cleanup",
+        srv1_b3: "Tax-preparer ready records",
+        srv1_btn: "Request Clean-Up Review",
+        srv2_popular: "Most Popular",
+        srv2_tag: "Ongoing Monthly Care",
+        srv2_title: "Monthly Bookkeeping",
+        srv2_desc: "Consistent monthly reconciliation, expense tracking, and a clear, plain-language monthly financial report so you always know your numbers.",
+        srv2_b1: "Monthly reconciliation & tracking",
+        srv2_b2: "Clear Monthly Profit & Cash Report",
+        srv2_b3: "Bilingual email & WhatsApp support",
+        srv2_btn: "Get Your Monthly Quote",
+        srv3_tag: "Restaurant Specialty",
+        srv3_title: "Kitchen Cost & Inventory Consulting",
+        srv3_desc: "Led by Alejandro, we connect what happens in your kitchen to your bottom line by tightening food cost, labor, and ordering systems.",
+        srv3_b1: "Food & labor cost percentage review",
+        srv3_b2: "Inventory & vendor ordering systems",
+        srv3_b3: "Commercial kitchen efficiency tips",
+        srv3_btn: "Ask About Kitchen Consulting",
+        sample_box_title: "Curious what you get each month?",
+        sample_box_sub: "Preview an anonymized sample of our clean, owner-friendly monthly report.",
+        sample_btn: "View Sample Monthly Report",
+        how_eyebrow: "How It Works",
+        how_title: "Three Simple Steps to Peace of Mind",
+        step1_title: "Reach Out & Share Your Goals",
+        step1_desc: "Call, text, or message us on WhatsApp about your business and where your books stand—zero accounting jargon.",
+        step2_title: "We Clean Up & Set Up QuickBooks Online",
+        step2_desc: "We securely connect your accounts in QuickBooks Online, clean up past records if needed, and organize your system.",
+        step3_title: "Receive Your Clear Monthly Report",
+        step3_desc: "Every month, you receive a plain-language summary of your sales, expenses, and net profit in English or Spanish.",
+        about_eyebrow: "About Us",
+        about_title: "Two People, One Business",
+        about_story: "At JNJ Management, you never get passed around a call center. As a dedicated husband-and-wife team, we combine formal accounting training with real-world foodservice operations—treating your business finances with the same care we give our own.",
+        jasmin_role: "Bookkeeping & Accounting",
+        jasmin_bio: "<p>Jasmin is the founder of JNJ Management and a QuickBooks Online ProAdvisor with a degree in Accounting from the University of Mississippi.</p><p>She began her career in the nonprofit world, serving as treasurer for a church organization where she was entrusted with the community’s finances. She later worked for a management company helping nonprofit organizations adopt simpler, more modern ways of keeping their records—an experience that inspired her to launch JNJ Management in 2024.</p><p>Today, Jasmin loves helping small business owners keep their books clear and accurate so they can focus on doing what they do best.</p>",
+        tag_founded: "Founded 2024",
+        alejandro_role: "Bookkeeping & Kitchen Consulting",
+        alejandro_bio: "<p>Alejandro is a Certified Dietary Manager at a 5-star-rated nursing home with more than eight years of experience in the foodservice industry. Having managed commercial kitchens and worked hands-on with food and labor costs, inventory, and ordering, he understands how everyday kitchen operations connect directly to the numbers on your books.</p><p>At JNJ Management, Alejandro provides bookkeeping for small businesses and specialized kitchen consulting. As a QuickBooks Online ProAdvisor, he keeps your books accurate and your monthly reports clear while helping kitchens tighten their food cost, labor, and inventory systems. He is also pursuing a B.S. in Accounting.</p>",
+        tag_foodservice: "8+ Yrs Foodservice",
+        contact_eyebrow: "Get In Touch",
+        contact_title: "Ready to Take Bookkeeping Off Your Plate?",
+        contact_sub: "Reach out directly by phone, text, WhatsApp, or email—or send us a quick message below and we will reply in English or Spanish.",
+        lbl_phone: "Call or Text",
+        lbl_wa_cta: "WhatsApp Chat",
+        lbl_email: "Email Us",
+        msg_title: "Send Us a Message",
+        msg_sub: "Tell us a little about your business and how we can help.",
+        ph_name: "Your Name & Business Name",
+        ph_contact: "Phone Number or Email Address",
+        ph_message: "How can we help with your QuickBooks Online books or kitchen costs?",
+        msg_btn: "Send Message",
+        msg_sent: "Message sent! Jasmin or Alejandro will reply shortly.",
+        gbp_badge: "Find us on Google Business Profile",
+        footer_scope: "<strong>Scope of Services:</strong> JNJ Management provides bookkeeping and kitchen operations consulting. We are not a CPA firm and do not provide certified audits, legal advice, or tax filing representation; we prepare, clean, and organize financial records ready for your tax preparer.",
+        footer_privacy: "<strong>Privacy Note:</strong> Your information is strictly confidential and used solely to respond to your inquiry or deliver requested resources. We never sell or share your personal or financial data.",
+        modal_tag: "Anonymized Client Sample",
+        modal_title: "Monthly Owner's Financial Summary",
+        modal_sub: "Sample Restaurant Client • October Monthly Close",
+        m_sales: "Total Sales",
+        m_exp: "Total Expenses",
+        m_profit: "Net Profit",
+        m_cat: "Category & Prime Cost Breakdown",
+        m_amt: "Amount (% Sales)",
+        m_c1: "Food & Beverage Suppliers (COGS)",
+        m_c2: "Payroll & Kitchen Staff",
+        m_prime: "Total Prime Cost (Food + Labor)",
+        m_c3: "Rent, Utilities & Insurance",
+        m_c4: "POS Fees, Marketing & Supplies",
+        m_note_title: "Jasmin & Alejandro's Monthly Note:",
+        m_note_body: "\"All bank and POS deposits in QuickBooks Online are 100% reconciled. Prime cost stayed healthy at 58.8% (31% food, 27.8% labor), and net profit increased by $1,120 compared to last month.\"",
+        m_close: "Close Preview",
+        m_cta: "Get Reports Like This"
+      },
+      es: {
+        hero_badge: "Exclusivamente QuickBooks Online • Español e Inglés",
+        hero_headline: "Deja de Adivinar tus Finanzas. Enfócate en Crecer tu Negocio.",
+        hero_subheadline: "Contabilidad dedicada en QuickBooks Online y apoyo práctico en costos de cocina con un equipo bilingüe al que puedes llamar o escribir directamente.",
+        hero_btn_primary: "Llámenos o Envía un Mensaje",
+        hero_btn_secondary: "Escríbenos por WhatsApp",
+        who_eyebrow: "A Quién Ayudamos",
+        who_title: "Diseñado para Restaurantes y Negocios Pequeños",
+        who_desc: "Administrar un restaurante o hacer crecer su negocio, deja cero tiempo para ordenar sus libros. ¡Nosotros le podemos ayudar! Trabajamos exclusivamente con QuickBooks Online para mantener sus libros exactos, conectados y fáciles de entender, con atención 100% bilingüe en español e inglés.",
+        who_qbo_badge: "Exclusivo de QuickBooks Online • ProAdvisors Certificados",
+        who_card1_title: "Restaurantes y Cocinas",
+        who_card1_desc: "Depósitos POS, control de costos de alimentos y mano de obra, facturas de proveedores, inventario y márgenes claros.",
+        who_card2_title: "Solo QuickBooks Online",
+        who_card2_desc: "Nos especializamos exclusivamente en QuickBooks Online para contratistas, tiendas y negocios de servicios durante todo el año.",
+        who_card3_title: "Atención 100% Bilingüe",
+        who_card3_desc: "Explicamos cada reporte en español o inglés sencillo, sin términos contables confusos.",
+        srv_eyebrow: "Servicios y Paquetes",
+        srv_title: "Contabilidad y Consultoría Clara y Transparente",
+        srv_sub: "Si necesita ponerse al día con meses anteriores, contabilidad mensual continua o asesoría práctica en costos de cocina, nos adaptamos a su negocio.",
+        srv1_tag: "Proyecto Único",
+        srv1_title: "Limpieza de Libros Atrasados",
+        srv1_desc: "¿Atrasado con meses o años de contabilidad? Conciliamos sus cuentas bancarias y tarjetas, categorizamos gastos y ponemos sus libros al día.",
+        srv1_b1: "Conciliación bancaria y de tarjetas",
+        srv1_b2: "Limpieza en QuickBooks Online",
+        srv1_b3: "Registros listos para su preparador de impuestos",
+        srv1_btn: "Solicitar Revisión de Limpieza",
+        srv2_popular: "Más Popular",
+        srv2_tag: "Cuidado Mensual Continuo",
+        srv2_title: "Contabilidad Mensual",
+        srv2_desc: "Conciliación mensual constante, seguimiento de gastos y un reporte financiero claro en lenguaje sencillo para que siempre conozca sus números.",
+        srv2_b1: "Conciliación y seguimiento mensual",
+        srv2_b2: "Reporte mensual claro de ganancias y efectivo",
+        srv2_b3: "Soporte bilingüe por correo y WhatsApp",
+        srv2_btn: "Solicita su Cotización Mensual",
+        srv3_tag: "Especialidad para Restaurantes",
+        srv3_title: "Consultoría de Costos e Inventario de Cocina",
+        srv3_desc: "Dirigido por Alejandro, conectamos lo que pasa en su cocina con sus ganancias ajustando costos de alimentos, mano de obra y compras.",
+        srv3_b1: "Revisión de porcentaje de alimentos y nómina",
+        srv3_b2: "Sistemas de inventario y pedidos a proveedores",
+        srv3_b3: "Consejos prácticos para cocinas comerciales",
+        srv3_btn: "Consultar sobre Asesoría de Cocina",
+        sample_box_title: "¿Quiere ver qué recibe cada mes?",
+        sample_box_sub: "Explore un ejemplo anónimo de nuestro reporte mensual fácil de entender.",
+        sample_btn: "Ver Ejemplo de Reporte Mensual",
+        how_eyebrow: "Cómo Funciona",
+        how_title: "Tres Pasos Simples para su Tranquilidad",
+        step1_title: "Contáctenos y Cuéntenos sus Metas",
+        step1_desc: "Llámenos, envíenos un texto o escríbenos por WhatsApp sobre su negocio y el estado de sus libros, sin tecnicismos.",
+        step2_title: "Limpiamos y Configuramos QuickBooks Online",
+        step2_desc: "Conectamos sus cuentas de forma segura en QuickBooks Online, ponemos al día registros pasados si hace falta y organizamos su sistema.",
+        step3_title: "Recibe su Reporte Mensual Claro",
+        step3_desc: "Cada mes recibe un resumen claro de sus ventas, gastos y ganancia neta en español o inglés.",
+        about_eyebrow: "Sobre Nosotros",
+        about_title: "Dos Personas, Un Solo Negocio",
+        about_story: "En JNJ Management nunca lo pasan de un departamento a otro. Como equipo de esposos dedicados a nuestros clientes, combinamos formación contable formal con experiencia real en operaciones de cocina, cuidando las finanzas de su negocio como si fueran propias.",
+        jasmin_role: "Contabilidad y Finanzas",
+        jasmin_bio: "<p>Jasmin es la fundadora de JNJ Management y asesora certificada QuickBooks Online ProAdvisor con título en Contabilidad de la Universidad de Mississippi.</p><p>Comenzó su carrera en organizaciones sin fines de lucro como tesorera de una organización religiosa y luego ayudó a otras entidades a modernizar sus registros contables, experiencia que la inspiró a fundar JNJ Management en 2024.</p><p>Hoy disfruta ayudar a dueños de pequeños negocios a mantener sus libros claros y exactos para que puedan enfocarse en hacer crecer su empresa.</p>",
+        tag_founded: "Fundada en 2024",
+        alejandro_role: "Contabilidad y Consultoría de Cocina",
+        alejandro_bio: "<p>Alejandro es Gerente Dietético Certificado en una residencia de 5 estrellas con más de ocho años de experiencia en la industria de alimentos. Al haber dirigido cocinas comerciales y trabajado directamente con costos de alimentos, mano de obra, inventario y compras, entiende cómo la operación diaria de la cocina impacta sus números.</p><p>En JNJ Management brinda contabilidad para pequeños negocios y consultoría especializada de cocina como QuickBooks Online ProAdvisor, ayudando a optimizar costos de alimentos, nómina e inventario mientras cursa su licenciatura en Contabilidad.</p>",
+        tag_foodservice: "8+ Años en Alimentos",
+        contact_eyebrow: "Contáctanos",
+        contact_title: "¿Listo para Dejar la Contabilidad en Buenas Manos?",
+        contact_sub: "Comunícese directamente por teléfono, texto, WhatsApp o correo, o envíenos un mensaje rápido abajo y le responderemos en español o inglés.",
+        lbl_phone: "Llamada o Texto",
+        lbl_wa_cta: "Chat por WhatsApp",
+        lbl_email: "Envíenos un Correo",
+        msg_title: "Envíenos un Mensaje",
+        msg_sub: "Cuéntenos un poco sobre su negocio y cómo podemos ayudarle.",
+        ph_name: "Su Nombre y Nombre del Negocio",
+        ph_contact: "Número de Teléfono o Correo Electrónico",
+        ph_message: "¿Cómo podemos ayudarle con QuickBooks Online o los costos de su cocina?",
+        msg_btn: "Enviar Mensaje",
+        msg_sent: "¡Mensaje enviado! Jasmin o Alejandro le responderán pronto.",
+        gbp_badge: "Encuéntrenos en Google Business Profile",
+        footer_scope: "<strong>Alcance de Servicios:</strong> JNJ Management ofrece servicios de contabilidad (bookkeeping), organización financiera y consultoría de operaciones de cocina. No somos una firma de CPA ni realizamos auditorías certificadas, asesoría legal o presentación de impuestos; preparamos registros limpios y listos para su preparador de impuestos.",
+        footer_privacy: "<strong>Nota de Privacidad:</strong> Su información es estrictamente confidencial y se utiliza únicamente para responder a su consulta o enviar los recursos solicitados. Nunca vendemos ni compartimos sus datos.",
+        modal_tag: "Ejemplo Anónimo de Cliente",
+        modal_title: "Resumen Financiero Mensual del Dueño",
+        modal_sub: "Cliente Restaurante de Muestra • Cierre de Octubre",
+        m_sales: "Ventas Totales",
+        m_exp: "Gastos Totales",
+        m_profit: "Ganancia Neta",
+        m_cat: "Desglose de Categorías y Costo Primo",
+        m_amt: "Monto (% Ventas)",
+        m_c1: "Proveedores de Alimentos y Bebidas (COGS)",
+        m_c2: "Nómina y Personal de Cocina",
+        m_prime: "Costo Primo Total (Alimentos + Mano de Obra)",
+        m_c3: "Renta, Servicios y Seguros",
+        m_c4: "Comisiones POS, Marketing y Suministros",
+        m_note_title: "Nota Mensual de Jasmin y Alejandro:",
+        m_note_body: "\"Todos los depósitos bancarios y de POS en QuickBooks Online están 100% conciliados. El costo primo se mantuvo saludable en 58.8% (31% alimentos, 27.8% nómina) y la ganancia neta subió $1,120 respecto al mes anterior.\"",
+        m_close: "Cerrar Vista Previa",
+        m_cta: "Quiero Reportes Así"
+      }
+    };
+
+    function applyTranslations() {
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      const langLabel = document.getElementById('lang-label');
+      if (langLabel) {
+        langLabel.textContent = currentLang === 'en'
+          ? '¿Hablas Español? • Español'
+          : 'English (Switch to English)';
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'es' : 'en';
+      document.documentElement.lang = currentLang;
+      applyTranslations();
+    }
+
+    function openReportModal() {
+      const modal = document.getElementById('report-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeReportModal() {
+      const modal = document.getElementById('report-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleEmailClick() {
+      const statusEl = document.getElementById('email-copy-status');
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = CONTACT_EMAIL;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      } catch (err) {
+        // Ignore clipboard restriction
+      }
+
+      if (statusEl) {
+        statusEl.textContent = currentLang === 'en'
+          ? 'jasmin@jnjmoney.com copied! Opening your email app...'
+          : '¡jasmin@jnjmoney.com copiado! Abriendo tu correo...';
+        statusEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleQuickMsg(e) {
+      e.preventDefault();
+      const form = document.getElementById('quick-msg-form');
+      const submitBtn = document.getElementById('quick-msg-submit');
+      const errorEl = document.getElementById('quick-msg-error');
+      const sentBox = document.getElementById('quick-msg-sent');
+
+      if (!form || !sentBox) return;
+
+      const fallbackMsg = currentLang === 'en'
+        ? 'Could not send via form. Please call/text 662-587-2101 or email jasmin@jnjmoney.com.'
+        : 'No se pudo enviar por el formulario. Llame/envíe texto al 662-587-2101 o escriba a jasmin@jnjmoney.com.';
+
+      if (errorEl) {
+        errorEl.textContent = fallbackMsg;
+        errorEl.classList.add('hidden');
+      }
+
+      if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.indexOf('https://formspree.io/f/xaeozeye') !== -1) {
+        if (errorEl) {
+          errorEl.textContent = currentLang === 'en'
+            ? 'Form endpoint not added yet. Call/text 662-587-2101 or email jasmin@jnjmoney.com.'
+            : 'Falta agregar el enlace de Formspree. Llame/envíe texto al 662-587-2101 o escriba a jasmin@jnjmoney.com.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = currentLang === 'en' ? 'Sending...' : 'Enviando...';
+      }
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error('Submission failed with status ' + res.status);
+        }
+
+        form.classList.add('hidden');
+        sentBox.classList.remove('hidden');
+      } catch (err) {
+        if (errorEl) {
+          errorEl.textContent = fallbackMsg;
+          errorEl.classList.remove('hidden');
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = translations[currentLang].msg_btn;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
